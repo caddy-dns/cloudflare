@@ -30,6 +30,10 @@ var legacyCloudflareTokenRegexp = regexp.MustCompile(`^[A-Za-z0-9_-]{35,50}$`)
 var newCloudflareTokenRegexp = regexp.MustCompile(`^cf(ut|at)_[A-Za-z0-9_-]{32,256}$`)
 
 // Provider wraps the provider implementation as a Caddy module.
+//
+// It authenticates with a Cloudflare API token, which can be a user API token
+// or an account API token. The Global API Key is not supported. A single token
+// needs two permissions: Zone.Zone:Read and Zone.DNS:Edit.
 type Provider struct{ *cloudflare.Provider }
 
 func init() {
