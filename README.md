@@ -11,7 +11,9 @@ dns.providers.cloudflare
 
 ## Configuration
 
-This module gives the user two ways of configuring API tokens.
+This module authenticates with Cloudflare API tokens. Both [user API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) and [account API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) work. The Global API Key doesn't.
+
+There are two ways to configure them:
 
 1. Separate Zone and DNS Tokens (Deprecated)
 	- **Zone Token:** `Zone.Zone:Read` permission for the domain(s) you're managing with Caddy
@@ -41,7 +43,7 @@ To use this module for the ACME DNS challenge, [configure the ACME issuer in you
 
 ### Caddyfile Examples
 
-#### Dual-key approach
+#### Separate Zone and DNS tokens (deprecated)
 
 ```Caddyfile
 tls {
@@ -52,7 +54,7 @@ tls {
 }
 ```
 
-#### Single-key approach
+#### Single API token (recommended)
 
 ```Caddyfile
 tls {
@@ -67,7 +69,7 @@ You can replace the `{env.CF_*}` placeholders with the actual auth token if you 
 
 See [the associated README in the libdns package](https://github.com/libdns/cloudflare) for important information about credentials.
 
-**NOTE**: If migrating from Caddy v1, you will need to change from using a Cloudflare API Key to a scoped API Token. Please see link above for more information.
+**NOTE**: If migrating from Caddy v1, you will need to change from using the Global API Key to an API token. Please see link above for more information.
 
 ## Troubleshooting
 
